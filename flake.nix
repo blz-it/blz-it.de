@@ -6,8 +6,6 @@
 
   outputs = { self, nixpkgs, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
-      let
-        overlays = [ (final: prev: { nodejs = prev.nodejs_18; }) ];
-        pkgs = import nixpkgs { inherit overlays system; };
-      in { devShell = with pkgs; mkShell { buildInputs = [ nodejs yarn ]; }; });
+      let pkgs = import nixpkgs { inherit system; };
+      in { devShell = pkgs.mkShell { buildInputs = [ pkgs.bun ]; }; });
 }
