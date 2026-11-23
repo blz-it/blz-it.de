@@ -18,14 +18,13 @@ const langs = Object.keys(languages);
     <script is:inline define:vars={{ langs, defaultLang }}>
       const urlHasLang = langs.includes(location.pathname.split("/")[1]);
 
-      // First, try to redirect to the default locale (e.g., page could be monolingual)
       if (!urlHasLang) {
+        // First, try to redirect to the default locale (e.g., page could be monolingual)
         location.href = "/" + defaultLang + location.pathname;
-        return;
+      } else {
+        // If the user's locale is not available, redirect to 404 page
+        location.href = `/${location.pathname.split("/")[1]}/404/`;
       }
-
-      // If the user's locale is not available, redirect to 404 page
-      location.href = `/${location.pathname.split("/")[1]}/404/`;
     </script>
   </head>
   <body>

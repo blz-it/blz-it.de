@@ -15,8 +15,8 @@ interface Props<T> {
   item: Item<T>;
   options: Item<T>[];
   onChange: (option: T) => void;
-  leftIcon?: JSX.Element;
-  rightIcon?: JSX.Element;
+  leftIcon?: React.JSX.Element;
+  rightIcon?: React.JSX.Element;
 }
 
 export function Dropdown<T>({

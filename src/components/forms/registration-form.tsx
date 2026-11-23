@@ -29,7 +29,7 @@ export const participantSchema = z.object({
     .min(1, "Der Nachname darf nicht leer sein.")
     .max(255, "Der Nachname darf nicht länger als 255 Zeichen sein."),
   birthday: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Ungültiges Datum"),
-  email: z.string().email("Ungültige E-Mail-Adresse."),
+  email: z.email("Ungültige E-Mail-Adresse."),
   state: z.enum(
     [
       "BADEN_WUERTTEMBERG",
@@ -55,22 +55,17 @@ export const participantSchema = z.object({
     .string()
     .min(1, "Die Stadt darf nicht leer sein.")
     .max(255, "Die Stadt darf nicht länger als 255 Zeichen sein."),
-  phone: z.preprocess(
-    fixOptional,
+  phone: optionalField(
     z
       .string()
       .min(1, "Die Telefonnummer darf nicht leer sein.")
-      .max(255, "Die Telefonnummer darf nicht länger als 255 Zeichen sein.")
-      .optional(),
+      .max(255, "Die Telefonnummer darf nicht länger als 255 Zeichen sein."),
   ),
   occupation: z.enum(["APPRENTICE", "PUPIL", "STUDENT", "EMPLOYEE", "OTHER"], {
     message: "Die Beschäftigungsart ist erforderlich.",
   }),
-  company: z.preprocess(fixOptional, institutionSchema.optional()),
-  educationalInsitution: z.preprocess(
-    fixOptional,
-    institutionSchema.optional(),
-  ),
+  company: optionalField(institutionSchema),
+  educationalInsitution: optionalField(institutionSchema),
 });
 
 type Participant = z.infer<typeof participantSchema>;
@@ -363,4 +358,12 @@ export default function RegistrationForm() {
       </div>
     </form>
   );
+}
+
+/** Treats empty values as missing, keeping the input type equal to the output. */
+function optionalField<T extends z.ZodType>(schema: T) {
+  return z.preprocess(fixOptional, schema.optional()) as unknown as z.ZodType<
+    z.output<T> | undefined,
+    z.output<T> | undefined
+  >;
 }
