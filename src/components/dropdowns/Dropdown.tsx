@@ -36,7 +36,7 @@ export function Dropdown<T>({
       {({ open }) => (
         <div className="min-w-[6rem]">
           <div className="relative">
-            <ListboxButton className="peer flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-white hover:bg-wsg-orange-400 hover:bg-opacity-50 focus:ring-1 focus:ring-wsi-blue-300 sm:text-sm">
+            <ListboxButton className="peer hover:bg-opacity-50 flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-white hover:bg-wsg-orange-400 focus:ring-1 focus:ring-wsi-blue-300 sm:text-sm">
               {leftIcon && <span>{leftIcon}</span>}
               <span className="flex-1 text-base font-medium">{item.label}</span>
               {rightIcon && <span>{rightIcon}</span>}
@@ -49,12 +49,12 @@ export function Dropdown<T>({
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <ListboxOptions className="absolute z-10 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+              <ListboxOptions className="ring-opacity-5 absolute z-10 mt-1 max-h-60 overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black focus:outline-none sm:text-sm">
                 {options.map((option, index) => (
                   <ListboxOption
                     key={index}
                     className={
-                      "relative cursor-pointer select-none py-2 pl-3 pr-9 text-gray-900 hover:bg-wsg-orange-700"
+                      "relative cursor-pointer py-2 pr-9 pl-3 text-gray-900 select-none hover:bg-wsg-orange-700"
                     }
                     value={option}
                   >

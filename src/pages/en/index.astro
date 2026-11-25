@@ -23,6 +23,7 @@ const lang = (Astro.currentLocale || defaultLang) as Language;
     subtitle="Who are we and what is our goal?"
   >
     <div class="space-y-8 text-gray-800 sm:text-xl">
+      <!-- prettier-ignore -->
       <p>
         <Link href="https://www.worldskills.com" isExternal>
           WorldSkills International
@@ -48,15 +49,14 @@ const lang = (Astro.currentLocale || defaultLang) as Language;
     </div>
   </HeadedSection>
   <WavedSection type="top" title="Our Skills">
+    <!-- prettier-ignore -->
     <p class="sm:text-xl">
       The National Training Centers in Software Development are located at the
       <Link href="https://aeg-nb.de" isExternal>
         Albert-Einstein-Gymnasium Neubrandenburg</Link
       >. More information on the individual skills can be found here:
     </p>
-    <div
-      class="mx-4 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-3 lg:gap-x-12"
-    >
+    <div class="mx-4 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-3 lg:gap-x-12">
       <SkillCard
         name="Mobile Applications Development"
         description="As a software developer with a specialization in mobile applications, you are a programmer and designer in one. You ensure that the apps work on users' mobile devices, look appealing, and are fun to use."
@@ -83,18 +83,16 @@ const lang = (Astro.currentLocale || defaultLang) as Language;
       />
     </div>
   </WavedSection>
-  {
-    isRegistrationEnabled && (
-      <WavedSection type="bottom">
-        <Cta
-          title="Become part of our national team"
-          subtitle="Have you always wanted to take part in a software development competition and compete with the best of the best?"
-          action={{
-            label: "Register now",
-            url: getRelativeLocaleUrl(lang, "anmeldung"),
-          }}
-        />
-      </WavedSection>
-    )
-  }
+  {isRegistrationEnabled && (
+    <WavedSection type="bottom">
+      <Cta
+        title="Become part of our national team"
+        subtitle="Have you always wanted to take part in a software development competition and compete with the best of the best?"
+        action={{
+          label: "Register now",
+          url: getRelativeLocaleUrl(lang, "anmeldung"),
+        }}
+      />
+    </WavedSection>
+  )}
 </Layout>

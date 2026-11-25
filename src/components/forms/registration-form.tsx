@@ -127,7 +127,7 @@ export default function RegistrationForm() {
       <div className="space-y-8">
         <div className="pt-8">
           <div>
-            <h3 className="text-lg font-medium leading-6 text-gray-900">
+            <h3 className="text-lg leading-6 font-medium text-gray-900">
               Persönliche Informationen
             </h3>
             <p className="mt-1 text-sm text-gray-500">
@@ -240,7 +240,7 @@ export default function RegistrationForm() {
 
         <div className="pt-8">
           <div>
-            <h3 className="text-lg font-medium leading-6 text-gray-900">
+            <h3 className="text-lg leading-6 font-medium text-gray-900">
               Zusätzliche Persönliche Informationen
             </h3>
             <p className="mt-1 text-sm text-gray-500">
@@ -266,7 +266,7 @@ export default function RegistrationForm() {
           occupation == "OTHER") && (
           <div className="pt-8">
             <div>
-              <h3 className="text-lg font-medium leading-6 text-gray-900">
+              <h3 className="text-lg leading-6 font-medium text-gray-900">
                 Deine Firma
               </h3>
               <p className="mt-1 text-sm text-gray-500">
@@ -306,7 +306,7 @@ export default function RegistrationForm() {
           occupation === "OTHER") && (
           <div className="pt-8">
             <div>
-              <h3 className="text-lg font-medium leading-6 text-gray-900">
+              <h3 className="text-lg leading-6 font-medium text-gray-900">
                 {occupation === "PUPIL"
                   ? "Deine Schule"
                   : "Deine Universität/Hochschule"}

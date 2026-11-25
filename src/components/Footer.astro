@@ -35,9 +35,7 @@ const socials = [
         src={WsgHorizontalImage}
         alt="WorldSkills Germany"
       />
-      <div
-        class="gap mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:col-span-2 xl:mt-0"
-      >
+      <div class="gap mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:col-span-2 xl:mt-0">
         <div>
           <h3 class="text-sm font-semibold leading-6 text-white">
             WorldSkills International
@@ -49,7 +47,8 @@ const socials = [
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-sm leading-6 text-gray-300 hover:text-white"
-                >{t({ de: "Webseite", en: "Website" })}
+              >
+                {t({ de: "Webseite", en: "Website" })}
               </a>
             </li>
           </ul>
@@ -106,29 +105,24 @@ const socials = [
         </div>
       </div>
     </div>
-    <div
-      class="mt-8 border-t border-white/10 pt-8 md:flex md:items-center md:justify-between"
-    >
+    <div class="mt-8 border-t border-white/10 pt-8 md:flex md:items-center md:justify-between">
       <div class="flex justify-center space-x-6 md:order-2">
-        {
-          socials.map((it) => (
-            <a
-              href={it.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-gray-400 hover:text-gray-300"
-            >
-              <span class="sr-only">{it.name}</span>
-              <Icon name={it.icon} class="h-6 w-6" />
-            </a>
-          ))
-        }
+        {socials.map((it) => (
+          <a
+            href={it.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-gray-300"
+          >
+            <span class="sr-only">{it.name}</span>
+            <Icon name={it.icon} class="h-6 w-6" />
+          </a>
+        ))}
       </div>
       <div class="mt-8 md:order-1 md:mt-0">
         <p class="text-center text-base text-gray-400">
-          &copy; 2024 BLZ IT. {
-            t({ de: "Alle Rechte vorbehalten", en: "All rights reserved" })
-          }.
+          &copy; 2024 BLZ IT.{" "}
+          {t({ de: "Alle Rechte vorbehalten", en: "All rights reserved" })}.
         </p>
       </div>
     </div>

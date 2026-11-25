@@ -15,9 +15,7 @@ const t = useTranslations(lang);
 ---
 
 <div>
-  <div
-    class="flex flex-col items-center gap-8 sm:flex-row sm:justify-evenly md:block"
-  >
+  <div class="flex flex-col items-center gap-8 sm:flex-row sm:justify-evenly md:block">
     <svg
       class="pointer-events-none absolute hidden max-w-[60rem] md:block lg:max-w-[76rem]"
       xmlns="http://www.w3.org/2000/svg"
@@ -35,7 +33,8 @@ const t = useTranslations(lang);
         stroke-width="5"
         stroke='url("#strokeGradient")'
         stroke-linecap="round"
-        stroke-dasharray="13 22"></path>
+        stroke-dasharray="13 22"
+      ></path>
     </svg>
     <EventCard
       img={RegistrationImage}
@@ -44,9 +43,11 @@ const t = useTranslations(lang);
         de: "1. November 2024 – 21. Februar 2025",
         en: "1 November 2024 – 21 February 2025",
       })}
-      link={isRegistrationEnabled
-        ? getRelativeLocaleUrl(lang, "anmeldung")
-        : undefined}
+      link={
+        isRegistrationEnabled
+          ? getRelativeLocaleUrl(lang, "anmeldung")
+          : undefined
+      }
       className="xl:mt-0"
       hoverTextColor="white"
     />
@@ -57,9 +58,11 @@ const t = useTranslations(lang);
         de: "28. Dezember 2024 – 28. Februar 2025",
         en: "28 December 2024 – 28 February 2025",
       })}
-      link={isRegistrationEnabled
-        ? getRelativeLocaleUrl(lang, "anmeldung")
-        : undefined}
+      link={
+        isRegistrationEnabled
+          ? getRelativeLocaleUrl(lang, "anmeldung")
+          : undefined
+      }
       className="md:float-right md:mt-[-4rem]"
       hoverTextColor="white"
     />
@@ -91,61 +94,45 @@ const t = useTranslations(lang);
 
   <ol class="list-decimal space-y-4 text-left sm:pt-8 md:pt-16">
     <li>
-      {
-        isRegistrationEnabled ? (
-          <Link href={getRelativeLocaleUrl(lang, "anmeldung")}>
-            {t({ de: "Du meldest dich an", en: "You register yourself" })}
-          </Link>
-        ) : (
-          t({ de: "Du meldest dich an", en: "You register yourself" })
-        )
-      }
-      {" "}
-      {
-        t({
-          de: "und erhältst vor dem Start des Online-Vorausscheides deine Zugangsdaten.",
-          en: "and receive your credentials before the online preliminary competition starts.",
-        })
-      }
+      {isRegistrationEnabled ? (
+        <Link href={getRelativeLocaleUrl(lang, "anmeldung")}>
+          {t({ de: "Du meldest dich an", en: "You register yourself" })}
+        </Link>
+      ) : (
+        t({ de: "Du meldest dich an", en: "You register yourself" })
+      )}{" "}
+      {t({
+        de: "und erhältst vor dem Start des Online-Vorausscheides deine Zugangsdaten.",
+        en: "and receive your credentials before the online preliminary competition starts.",
+      })}
     </li>
     <li>
-      {
-        t({
-          de: "Innerhalb der Laufzeit des Online-Ausscheids löst du zu einem Zeitpunkt deiner Wahl mehrere anspruchsvolle Testaufgaben, die jeweils ca. 60 – 120 Minuten dauern. Diese kannst du auch über mehrere Tage verteilen. Die Wahl deiner Programmiersprache spielt hierbei noch keine Rolle.",
-          en: "During the online preliminary competition, you solve multiple complex tasks at a time of your choosing. Each task takes around 60 – 120 minutes, but you can distribute them across multiple days. The programming language that you use is not relevant.",
-        })
-      }
+      {t({
+        de: "Innerhalb der Laufzeit des Online-Ausscheids löst du zu einem Zeitpunkt deiner Wahl mehrere anspruchsvolle Testaufgaben, die jeweils ca. 60 – 120 Minuten dauern. Diese kannst du auch über mehrere Tage verteilen. Die Wahl deiner Programmiersprache spielt hierbei noch keine Rolle.",
+        en: "During the online preliminary competition, you solve multiple complex tasks at a time of your choosing. Each task takes around 60 – 120 minutes, but you can distribute them across multiple days. The programming language that you use is not relevant.",
+      })}
     </li>
     <li>
-      {
-        t({
-          de: "Am Bundesleistungszentrum, dem Albert-Einstein-Gymnasium in Neubrandenburg, finden die Deutschen Meisterschaften der drei Disziplinen zusammen statt. Hier werden über vier Tage anspruchsvolle Android-, Desktop- bzw. Web-Apps entwickelt. Am Ende steht für jede Disziplin das Nationalteam fest.",
-          en: "The German Championships for the three skills take place together at the National Training Center, the Albert-Einstein-Gymnasium in Neubrandenburg. Sophisticated Android, desktop, and web apps are developed here over four days. At the end, the national team is determined for each skills.",
-        })
-      }
+      {t({
+        de: "Am Bundesleistungszentrum, dem Albert-Einstein-Gymnasium in Neubrandenburg, finden die Deutschen Meisterschaften der drei Disziplinen zusammen statt. Hier werden über vier Tage anspruchsvolle Android-, Desktop- bzw. Web-Apps entwickelt. Am Ende steht für jede Disziplin das Nationalteam fest.",
+        en: "The German Championships for the three skills take place together at the National Training Center, the Albert-Einstein-Gymnasium in Neubrandenburg. Sophisticated Android, desktop, and web apps are developed here over four days. At the end, the national team is determined for each skills.",
+      })}
     </li>
     <li>
-      {
-        t({
-          de: "Die Nationalteams werden von unserem Trainerteam in mehreren Trainingslagern und online auf die weiteren Wettbewerbe vorbereitet.",
-          en: "The national teams are being prepared for the following competitions in multiple training camps and online by our trainer team.",
-        })
-      }
-      {" "}
-      {
-        t({
-          de: "Die Mitglieder der drei Nationalteams treten beim Albert-Einstein-Cup in ihren Disziplinen gegen die besten Softwareentwickler*innen der Welt an. Im Ergebnis werden die drei deutschen Teilnehmer*innen für die WorldSkills Shanghai 2026 bestimmt.",
-          en: "The members of the three national teams compete against the best software developers in the world in their skills at the Albert Einstein Cup. The results will determine the three German competitors for WorldSkills Shanghai 2026.",
-        })
-      }
+      {t({
+        de: "Die Nationalteams werden von unserem Trainerteam in mehreren Trainingslagern und online auf die weiteren Wettbewerbe vorbereitet.",
+        en: "The national teams are being prepared for the following competitions in multiple training camps and online by our trainer team.",
+      })}{" "}
+      {t({
+        de: "Die Mitglieder der drei Nationalteams treten beim Albert-Einstein-Cup in ihren Disziplinen gegen die besten Softwareentwickler*innen der Welt an. Im Ergebnis werden die drei deutschen Teilnehmer*innen für die WorldSkills Shanghai 2026 bestimmt.",
+        en: "The members of the three national teams compete against the best software developers in the world in their skills at the Albert Einstein Cup. The results will determine the three German competitors for WorldSkills Shanghai 2026.",
+      })}
     </li>
     <li>
-      {
-        t({
-          de: "Jeweils ein*e Teilnehmer*in vertritt Deutschland in den drei Disziplinen bei den WorldSkills in Shanghai. Der Wettkampf geht über vier Tage.",
-          en: "In each of the three Skills, one competitor represents Germany at the WorldSkills in Shanghai. The competition takes place over four days.",
-        })
-      }
+      {t({
+        de: "Jeweils ein*e Teilnehmer*in vertritt Deutschland in den drei Disziplinen bei den WorldSkills in Shanghai. Der Wettkampf geht über vier Tage.",
+        en: "In each of the three Skills, one competitor represents Germany at the WorldSkills in Shanghai. The competition takes place over four days.",
+      })}
     </li>
   </ol>
 </div>

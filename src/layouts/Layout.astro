@@ -32,15 +32,13 @@ const localeDescription =
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>BLZ IT{title ? ` | ${title}` : ""}</title>
-    {
-      getLocalePaths(Astro.url).map((props) => (
-        <link
-          rel="alternate"
-          hreflang={props.lang}
-          href={Astro.url.origin + props.path}
-        />
-      ))
-    }
+    {getLocalePaths(Astro.url).map((props) => (
+      <link
+        rel="alternate"
+        hreflang={props.lang}
+        href={Astro.url.origin + props.path}
+      />
+    ))}
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">

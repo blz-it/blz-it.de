@@ -9,5 +9,7 @@ const { entries } = Astro.props;
 ---
 
 <ul class="w-full sm:table sm:px-10 lg:px-20">
-  {entries.map((entry) => <TimeLineEntry {...entry} />)}
+  {entries.map((entry) => (
+    <TimeLineEntry {...entry} />
+  ))}
 </ul>

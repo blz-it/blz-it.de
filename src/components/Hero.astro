@@ -20,19 +20,16 @@ const { title, subtitle, img = HeroBgImage, size = "lg" } = Astro.props;
     <div
       class="absolute inset-0 bg-wsg-orange-400 mix-blend-multiply"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
   </div>
   <div
     class={clsx(
       "relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8",
       { "py-8 sm:py-16 md:py-32": size === "md" },
-      { "py-16 sm:py-32 md:py-64": size === "lg" }
+      { "py-16 sm:py-32 md:py-64": size === "lg" },
     )}
   >
-    <h1
-      class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl"
-    >
+    <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl">
       {title}
     </h1>
     <p class="mx-auto mt-6 max-w-4xl text-wsg-orange-1000 sm:text-xl">
@@ -59,25 +56,29 @@ const { title, subtitle, img = HeroBgImage, size = "lg" } = Astro.props;
         xlink:href="#gentle-wave"
         x="48"
         y="0"
-        fill="rgba(255,255,255,0.7"></use>
+        fill="rgba(255,255,255,0.7"
+      ></use>
       <use
         class="translate-x-[-20px]"
         xlink:href="#gentle-wave"
         x="48"
         y="3"
-        fill="rgba(255,255,255,0.5)"></use>
+        fill="rgba(255,255,255,0.5)"
+      ></use>
       <use
         class="translate-x-[50px]"
         xlink:href="#gentle-wave"
         x="48"
         y="5"
-        fill="rgba(255,255,255,0.3)"></use>
+        fill="rgba(255,255,255,0.3)"
+      ></use>
       <use
         class="translate-x-[60px]"
         xlink:href="#gentle-wave"
         x="48"
         y="7"
-        fill="#fff"></use>
+        fill="#fff"
+      ></use>
     </g>
   </svg>
 </div>

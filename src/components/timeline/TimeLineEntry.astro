@@ -13,28 +13,26 @@ type Props = TimelineInfoItem | TimelinePeriodItem;
 const props = Astro.props;
 ---
 
-{
-  "period" in props ? (
-    <li class="timeline-item period">
-      <div class="timeline-info" />
-      <div class="timeline-marker" />
-      <div class="timeline-content">
-        <h2 class="timeline-title">{props.period}</h2>
-      </div>
-    </li>
-  ) : (
-    <li class="timeline-item">
-      <div class="timeline-info">
-        <span class="text-wrap" set:html={props.date} />
-      </div>
-      <div class="timeline-marker" />
-      <div class="timeline-content">
-        <h3 class="timeline-title">{props.title}</h3>
-        <p set:html={props.text} />
-      </div>
-    </li>
-  )
-}
+{"period" in props ? (
+  <li class="timeline-item period">
+    <div class="timeline-info" />
+    <div class="timeline-marker" />
+    <div class="timeline-content">
+      <h2 class="timeline-title">{props.period}</h2>
+    </div>
+  </li>
+) : (
+  <li class="timeline-item">
+    <div class="timeline-info">
+      <span class="text-wrap" set:html={props.date} />
+    </div>
+    <div class="timeline-marker" />
+    <div class="timeline-content">
+      <h3 class="timeline-title">{props.title}</h3>
+      <p set:html={props.text} />
+    </div>
+  </li>
+)}
 
 <style define:vars={{ accentRGB: "#ed8a00" }}>
   .timeline-item {

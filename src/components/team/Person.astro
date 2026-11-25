@@ -28,16 +28,11 @@ const t = useTranslations(lang);
   <div class="text-md text-center font-light">
     <h3 class="mb-1 text-lg font-medium">{name}</h3>
     <div>
-      <p class="inline-block">
-        {t(lastRole)}
-      </p>
-      {" "}
+      <p class="inline-block">{t(lastRole)}</p>{" "}
       <p class="inline-block">
         {hasMultipleRoles && t({ de: "und mehr", en: "and more" })}
       </p>
     </div>
-    <p>
-      {skill ? t(skill) : <br />}
-    </p>
+    <p>{skill ? t(skill) : <br />}</p>
   </div>
 </div>

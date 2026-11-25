@@ -18,12 +18,10 @@ const t = useTranslations(lang);
   <meta slot="head" http-equiv="refresh" content={`0; url=${url}`} />
   <div class="mx-4 sm:mx-auto sm:max-w-xl sm:space-y-4 lg:max-w-5xl">
     <p>
-      {
-        t({
-          de: "Falls du nicht automatisch weitergeleitet wirst, klicke bitte auf diesen Link:",
-          en: "If you are not automatically redirected, please click on this link:",
-        })
-      }
+      {t({
+        de: "Falls du nicht automatisch weitergeleitet wirst, klicke bitte auf diesen Link:",
+        en: "If you are not automatically redirected, please click on this link:",
+      })}
       <Link href={url}>{url}</Link>
     </p>
   </div>
