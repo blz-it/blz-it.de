@@ -3,7 +3,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import AlbertEinsteinCupImage from "~/assets/img/aec.webp";
 import GermanChampionshipImage from "~/assets/img/german-championship.webp";
 import OnlineCompetitionImage from "~/assets/img/online-competition.webp";
-import RegistrationImage from "~/assets/img/registration.webp";
 import WsgHandsImage from "~/assets/img/wsg-hands.svg";
 import { isRegistrationEnabled } from "~/config";
 import { getLangFromUrl, useTranslations } from "~/i18n";
@@ -15,7 +14,7 @@ const t = useTranslations(lang);
 ---
 
 <div>
-  <div class="flex flex-col items-center gap-8 sm:flex-row sm:justify-evenly md:block">
+  <div class="flex flex-col items-center gap-8 sm:flex-row sm:justify-evenly md:flow-root">
     <svg
       class="pointer-events-none absolute hidden max-w-[60rem] md:block lg:max-w-[76rem]"
       xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +27,8 @@ const t = useTranslations(lang);
         </linearGradient>
       </defs>
       <path
-        d="M41 197l96 4c133 15 279 100 366 82s187-121 217-123 130-46 118 165-42 424-185 410-299-198-423-197-156 91-135 247 44 299 173 275 386-56 396 13 52 322-100 380-255 10-317 16"
+        transform="matrix(-1 0 0 1 780 -300)"
+        d="M838 325c-12 211-42 424-185 410s-299-198-423-197-156 91-135 247 44 299 173 275 386-56 396 13 52 322-100 380-255 10-317 16"
         fill="none"
         stroke-width="5"
         stroke='url("#strokeGradient")'
@@ -36,21 +36,6 @@ const t = useTranslations(lang);
         stroke-dasharray="13 22"
       ></path>
     </svg>
-    <EventCard
-      img={RegistrationImage}
-      title={t({ de: "Anmeldung", en: "Registration" })}
-      date={t({
-        de: "1. November 2024 – 21. Februar 2025",
-        en: "1 November 2024 – 21 February 2025",
-      })}
-      link={
-        isRegistrationEnabled
-          ? getRelativeLocaleUrl(lang, "anmeldung")
-          : undefined
-      }
-      className="xl:mt-0"
-      hoverTextColor="white"
-    />
     <EventCard
       img={OnlineCompetitionImage}
       title={t({ de: "Online-Vorausscheid", en: "Online Competition" })}
@@ -63,7 +48,7 @@ const t = useTranslations(lang);
           ? getRelativeLocaleUrl(lang, "anmeldung")
           : undefined
       }
-      className="md:float-right md:mt-[-4rem]"
+      className="md:float-left"
       hoverTextColor="white"
     />
     <EventCard
@@ -71,7 +56,7 @@ const t = useTranslations(lang);
       title={t({ de: "Deutsche Meisterschaft", en: "German Championship" })}
       date={t({ de: "10. – 13. Mai 2027", en: "10 – 13 May 2027" })}
       link="https://youtu.be/GSxIuskpALY"
-      className="lg:mt-54 md:ml-20 md:mt-48 lg:ml-24 xl:ml-32 xl:mt-72"
+      className="md:ml-auto md:mr-20 md:mt-64 lg:mr-24 xl:mr-32 xl:mt-[22rem]"
       hoverTextColor="white"
     />
     <EventCard
@@ -79,7 +64,7 @@ const t = useTranslations(lang);
       title={t({ de: "Albert-Einstein-Cup", en: "Albert Einstein Cup" })}
       date={t({ de: "15. – 18. Mai 2028", en: "15 – 18 May 2028" })}
       link="https://youtu.be/dLzMXGLjN3w"
-      className="md:float-right md:mr-20 md:mt-[-4rem] lg:mr-24 xl:mr-32"
+      className="md:float-left md:ml-20 md:mt-[-4rem] lg:ml-24 xl:ml-32"
       hoverTextColor="white"
     />
     <EventCard
@@ -87,7 +72,7 @@ const t = useTranslations(lang);
       title="WorldSkills Aichi"
       date={t({ de: "15. – 20. November 2028", en: "15 – 20 November 2028" })}
       link="https://worldskills2028.com"
-      className="md:ml-60 md:mt-64 lg:ml-72 lg:mt-72 xl:ml-96 xl:mt-96"
+      className="md:ml-auto md:mr-60 md:mt-64 lg:mr-72 lg:mt-72 xl:mr-96 xl:mt-96"
       hoverTextColor="white"
     />
   </div>
@@ -102,14 +87,8 @@ const t = useTranslations(lang);
         t({ de: "Du meldest dich an", en: "You register yourself" })
       )}{" "}
       {t({
-        de: "und erhältst vor dem Start des Online-Vorausscheides deine Zugangsdaten.",
-        en: "and receive your credentials before the online preliminary competition starts.",
-      })}
-    </li>
-    <li>
-      {t({
-        de: "Innerhalb der Laufzeit des Online-Ausscheids löst du zu einem Zeitpunkt deiner Wahl mehrere anspruchsvolle Testaufgaben, die jeweils ca. 60 – 120 Minuten dauern. Diese kannst du auch über mehrere Tage verteilen. Die Wahl deiner Programmiersprache spielt hierbei noch keine Rolle.",
-        en: "During the online preliminary competition, you solve multiple complex tasks at a time of your choosing. Each task takes around 60 – 120 minutes, but you can distribute them across multiple days. The programming language that you use is not relevant.",
+        de: " und löst innerhalb der Laufzeit des Online-Ausscheids zu einem Zeitpunkt deiner Wahl mehrere anspruchsvolle Testaufgaben, die jeweils ca. 60 – 180 Minuten dauern. Diese kannst du auch über mehrere Tage verteilen. Die Wahl deiner Programmiersprache spielt hierbei noch keine Rolle.",
+        en: "and solve multiple complex tasks at a time of your choosing during the online preliminary competition. Each task takes around 60 – 180 minutes, but you can distribute them across multiple days. The programming language that you use is not relevant.",
       })}
     </li>
     <li>
