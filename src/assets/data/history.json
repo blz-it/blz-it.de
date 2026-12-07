@@ -2,6 +2,11 @@
   "de": {
     "skill08": [
       {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Nils Jakubzick gewinnt eine Exzellenzmedaille."
+      },
+      {
         "date": "10&thinsp;&ndash;&thinsp;15&nbsp;September 2024",
         "title": "WorldSkills Lyon 2024",
         "text": "Daniel Kalisch gewinnt die Bronzemedaille für Deutschland."
@@ -33,6 +38,11 @@
       }
     ],
     "skill09": [
+      {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Dennis Hilfinger gewinnt eine Exzellenzmedaille und holt zudem den Vizeweltmeistertitel im Speedprogramming."
+      },
       {
         "date": "10&thinsp;&ndash;&thinsp;15&nbsp;September 2024",
         "title": "WorldSkills Lyon 2024",
@@ -66,6 +76,11 @@
     ],
     "skill17": [
       {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Miklas Schmidt gewinnt eine Exzellenzmedaille."
+      },
+      {
         "date": "30&nbsp;Mai 2024",
         "title": "Bundestrainer",
         "text": "Glenn Skrzypczak wird zum Bundestrainer für Web-Technologien ernannt."
@@ -75,8 +90,13 @@
   "en": {
     "skill08": [
       {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Nils Jakubzick wins a Medal for Excellence."
+      },
+      {
         "date": "10&thinsp;&ndash;&thinsp;15&nbsp;September 2024",
-        "title": "WorldSkills Competition 2024 Lyon",
+        "title": "WorldSkills Lyon 2024",
         "text": "Daniel Kalisch wins a bronze medal for Germany."
       },
       {
@@ -107,9 +127,14 @@
     ],
     "skill09": [
       {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Dennis Hilfinger wins a Medal for Excellence and also becomes runner-up world champion in Speedprogramming."
+      },
+      {
         "date": "10&thinsp;&ndash;&thinsp;15&nbsp;September 2024",
         "title": "WorldSkills Lyon 2024",
-        "text": "Simon Brebeck wins a Medallion for Excellence and places second in Speedprogramming."
+        "text": "Simon Brebeck wins a Medal for Excellence and places second in Speedprogramming."
       },
       {
         "date": "27&thinsp;&ndash;&thinsp;30&nbsp;May 2024",
@@ -138,6 +163,11 @@
       }
     ],
     "skill17": [
+      {
+        "date": "22&thinsp;&ndash;&thinsp;27&nbsp;September 2026",
+        "title": "WorldSkills Shanghai 2026",
+        "text": "Miklas Schmidt wins a Medal for Excellence."
+      },
       {
         "date": "30&nbsp;May 2024",
         "title": "Expert",
