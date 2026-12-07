@@ -33,7 +33,9 @@ const participantObjectSchema = z.object({
   password: z
     .string()
     .min(8, "Das Passwort muss mindestens 8 Zeichen lang sein.")
-    .max(128, "Das Passwort darf nicht länger als 128 Zeichen sein."),
+    .refine((value) => new TextEncoder().encode(value).length <= 72, {
+      message: "Das Passwort darf höchstens 72 Zeichen lang sein.",
+    }),
   passwordConfirmation: z.string(),
   state: z.enum(
     [
@@ -94,7 +96,6 @@ export default function RegistrationForm() {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { isSubmitting, errors },
     watch,
   } = useForm<Participant>({ resolver: zodResolver(participantSchema) });
@@ -102,12 +103,12 @@ export default function RegistrationForm() {
   const occupation = watch("occupation");
 
   const onSubmit = handleSubmit(async ({ passwordConfirmation, ...data }) => {
-    // check that birthday is after 2004-01-01
+    // check that birthday is after 2006-01-01
     const birthday = new Date(data.birthday);
-    if (birthday < new Date("2004-01-01")) {
+    if (birthday < new Date("2006-01-01")) {
       setMessage({
         type: "error",
-        text: "Es können nur Personen teilnehmen, die 2004 oder später geboren sind.",
+        text: "Es können nur Personen teilnehmen, die 2006 oder später geboren sind.",
       });
       return;
     }
@@ -123,7 +124,6 @@ export default function RegistrationForm() {
 
     if (response.ok) {
       setMessage({ type: "success", text: "Erfolgreich angemeldet!" });
-      reset();
     } else {
       const json = await response.json();
       setMessage({
@@ -135,6 +135,10 @@ export default function RegistrationForm() {
     }
   });
 
+  if (message?.type === "success") {
+    return <Alert type={message.type}>{message.text}</Alert>;
+  }
+
   return (
     <form className="space-y-8" onSubmit={onSubmit}>
       <div className="space-y-8">
@@ -145,9 +149,8 @@ export default function RegistrationForm() {
             </h3>
             <p className="mt-1 text-sm text-gray-500">
               Die folgenden Angaben sind für die Anmeldung verpflichtend. Mit
-              deiner E-Mail-Adresse und deinem Passwort meldest du dich später
-              bei ILIAS an. Du erhältst eine E-Mail, um deine E-Mail-Adresse zu
-              bestätigen.
+              dem Passwort, das du hier wählst, meldest du dich später bei ILIAS
+              an. Deinen Benutzernamen erhältst du per E-Mail.
             </p>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-6">
