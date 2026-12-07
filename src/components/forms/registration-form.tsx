@@ -19,7 +19,7 @@ const institutionSchema = z.object({
     .max(255, "Die Stadt darf nicht länger als 255 Zeichen sein."),
 });
 
-export const participantSchema = z.object({
+const participantObjectSchema = z.object({
   firstName: z
     .string()
     .min(1, "Der Vorname darf nicht leer sein.")
@@ -29,7 +29,12 @@ export const participantSchema = z.object({
     .min(1, "Der Nachname darf nicht leer sein.")
     .max(255, "Der Nachname darf nicht länger als 255 Zeichen sein."),
   birthday: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Ungültiges Datum"),
-  email: z.email("Ungültige E-Mail-Adresse."),
+  emailAddress: z.email("Ungültige E-Mail-Adresse."),
+  password: z
+    .string()
+    .min(8, "Das Passwort muss mindestens 8 Zeichen lang sein.")
+    .max(128, "Das Passwort darf nicht länger als 128 Zeichen sein."),
+  passwordConfirmation: z.string(),
   state: z.enum(
     [
       "BADEN_WUERTTEMBERG",
@@ -68,6 +73,14 @@ export const participantSchema = z.object({
   educationalInsitution: optionalField(institutionSchema),
 });
 
+export const participantSchema = participantObjectSchema.refine(
+  (data) => data.password === data.passwordConfirmation,
+  {
+    message: "Die Passwörter stimmen nicht überein.",
+    path: ["passwordConfirmation"],
+  },
+);
+
 type Participant = z.infer<typeof participantSchema>;
 
 interface Message {
@@ -88,7 +101,7 @@ export default function RegistrationForm() {
 
   const occupation = watch("occupation");
 
-  const onSubmit = handleSubmit(async (data) => {
+  const onSubmit = handleSubmit(async ({ passwordConfirmation, ...data }) => {
     // check that birthday is after 2004-01-01
     const birthday = new Date(data.birthday);
     if (birthday < new Date("2004-01-01")) {
@@ -100,7 +113,7 @@ export default function RegistrationForm() {
     }
 
     const response = await fetch(
-      "https://registration-api.blz-it.de/participants",
+      "https://registration-api.blz-it.de/competitors",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -131,7 +144,10 @@ export default function RegistrationForm() {
               Persönliche Informationen
             </h3>
             <p className="mt-1 text-sm text-gray-500">
-              Die folgenden Angaben sind für die Anmeldung verpflichtend.
+              Die folgenden Angaben sind für die Anmeldung verpflichtend. Mit
+              deiner E-Mail-Adresse und deinem Passwort meldest du dich später
+              bei ILIAS an. Du erhältst eine E-Mail, um deine E-Mail-Adresse zu
+              bestätigen.
             </p>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-6">
@@ -165,11 +181,32 @@ export default function RegistrationForm() {
             </div>
             <div className="sm:col-span-3">
               <Input
-                id="email"
+                id="emailAddress"
                 label="E-Mail-Adresse"
                 type="email"
-                error={errors.email?.message}
-                {...register("email")}
+                error={errors.emailAddress?.message}
+                {...register("emailAddress")}
+              />
+            </div>
+
+            <div className="sm:col-span-3">
+              <Input
+                id="password"
+                label="Passwort"
+                type="password"
+                autoComplete="new-password"
+                error={errors.password?.message}
+                {...register("password")}
+              />
+            </div>
+            <div className="sm:col-span-3">
+              <Input
+                id="passwordConfirmation"
+                label="Passwort wiederholen"
+                type="password"
+                autoComplete="new-password"
+                error={errors.passwordConfirmation?.message}
+                {...register("passwordConfirmation")}
               />
             </div>
 
@@ -263,7 +300,7 @@ export default function RegistrationForm() {
         {(occupation === "APPRENTICE" ||
           occupation === "STUDENT" ||
           occupation === "EMPLOYEE" ||
-          occupation == "OTHER") && (
+          occupation === "OTHER") && (
           <div className="pt-8">
             <div>
               <h3 className="text-lg leading-6 font-medium text-gray-900">
@@ -314,7 +351,7 @@ export default function RegistrationForm() {
               <p className="mt-1 text-sm text-gray-500">
                 {occupation === "PUPIL"
                   ? "Bitte gib hier deine Schule an."
-                  : occupation == "STUDENT"
+                  : occupation === "STUDENT"
                     ? "Bitte gib hier deine Universität oder Hochschule an."
                     : "Falls du an einer Universität oder Hochschule bist, kannst du diese hier angeben."}
               </p>
