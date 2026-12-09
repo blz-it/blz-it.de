@@ -2,12 +2,15 @@
 import type { ImageMetadata } from "astro";
 import type { ComponentProps } from "astro/types";
 import Hero from "~/components/Hero.astro";
+import Link from "~/components/Link.astro";
 import LinkCard from "~/components/LinkCard.astro";
 import HeadedSection from "~/components/sections/HeadedSection.astro";
 import WavedSection from "~/components/sections/WavedSection.astro";
 import SkillInformation from "~/components/skill/SkillInformation.astro";
 import SkillRoadmap from "~/components/skill/SkillRoadmap.astro";
+import Headline from "~/components/typography/Headline.astro";
 import TimeLine from "~/components/timeline/TimeLine.astro";
+import { generalInfoPdfUrl } from "~/config";
 import { getLangFromUrl, useTranslations } from "~/i18n";
 import Layout from "./Layout.astro";
 
@@ -17,6 +20,7 @@ interface Props {
   skillInformation: ComponentProps<typeof SkillInformation>;
   img: ImageMetadata;
   contact: string;
+  skillInfoPdfUrl: string;
   timelineEntries: ComponentProps<typeof TimeLine>["entries"];
   additionalLinks: ComponentProps<typeof LinkCard>[];
 }
@@ -29,6 +33,7 @@ const {
   timelineEntries,
   additionalLinks,
   contact,
+  skillInfoPdfUrl,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -51,6 +56,32 @@ const t = useTranslations(lang);
       })}
     >
       <SkillInformation {...skillInformation} />
+      <div class="mt-16 text-left">
+        <Headline class="text-lg">
+          {t({
+            de: "Informationen zum Online-Vorausscheid",
+            en: "Information about Online Qualifiers",
+          })}
+        </Headline>
+        <ul class="list-disc pl-8">
+          <li>
+            <Link href={generalInfoPdfUrl} isExternal>
+              {t({
+                de: "Allgemeine Informationen (PDF)",
+                en: "General Information (PDF, German)",
+              })}
+            </Link>
+          </li>
+          <li>
+            <Link href={skillInfoPdfUrl} isExternal>
+              {t({
+                de: `Informationen zu ${skillName} (PDF, Englisch)`,
+                en: `Information on ${skillName} (PDF)`,
+              })}
+            </Link>
+          </li>
+        </ul>
+      </div>
     </HeadedSection>
     <WavedSection type="top" title="WorldSkills Aichi 2028">
       <div class="px-4">

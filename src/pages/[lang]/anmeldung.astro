@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import RegistrationForm from "~/components/forms/registration-form";
 import Link from "~/components/Link.astro";
 import NoTranslate from "~/components/NoTranslate.astro";
+import { generalInfoPdfUrl } from "~/config";
 import { defaultLang, localeParams, type Language } from "~/i18n";
 import Layout from "~/layouts/Layout.astro";
 
@@ -53,6 +54,13 @@ export const getStaticPaths = localeParams;
           </Link>
         </li>
       </ul>
+      <p class="mt-4">
+        Alle Details zum Ablauf findest du in den
+        <Link href={generalInfoPdfUrl} isExternal>
+          Allgemeinen Informationen (PDF)
+        </Link>
+        .
+      </p>
       <div class="my-8 rounded-md bg-blue-50 p-4">
         <div class="flex items-center">
           <div class="flex-shrink-0">
