@@ -35,3 +35,9 @@ export const localeParams = (() =>
   Object.keys(languages).map((lang) => ({
     params: { lang: lang as Language },
   }))) satisfies GetStaticPaths;
+
+/** For pages in `[...lang]/`: The default locale is served without prefix. */
+export const unprefixedDefaultLocaleParams = (() =>
+  Object.keys(languages).map((lang) => ({
+    params: { lang: lang === defaultLang ? undefined : lang },
+  }))) satisfies GetStaticPaths;

@@ -16,7 +16,11 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   site: "https://blz-it.de",
   redirects: {
-    ...(isRegistrationEnabled ? {} : { "/de/anmeldung": "/" }),
+    ...(isRegistrationEnabled ? {} : { "/anmeldung": "/" }),
+    "/de/anmeldung": "/anmeldung",
+    "/de/imprint": "/imprint",
+    "/de/our-team": "/our-team",
+    "/de/privacy": "/privacy",
     "/de/skill08": "/mobile-applications-development",
     "/de/skill09": "/software-applications-development",
     "/it-software-solutions-for-business": "/software-applications-development",

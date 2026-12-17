@@ -1,11 +1,15 @@
 ---
 import NoTranslate from "~/components/NoTranslate.astro";
-import { localeParams, useTranslations } from "~/i18n";
+import {
+  getLangFromUrl,
+  unprefixedDefaultLocaleParams,
+  useTranslations,
+} from "~/i18n";
 import Layout from "~/layouts/Layout.astro";
 
-export const getStaticPaths = localeParams;
+export const getStaticPaths = unprefixedDefaultLocaleParams;
 
-const { lang } = Astro.params;
+const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 

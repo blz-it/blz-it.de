@@ -5,11 +5,15 @@ import RegistrationForm from "~/components/forms/registration-form";
 import Link from "~/components/Link.astro";
 import NoTranslate from "~/components/NoTranslate.astro";
 import { generalInfoPdfUrl } from "~/config";
-import { defaultLang, localeParams, type Language } from "~/i18n";
+import {
+  defaultLang,
+  unprefixedDefaultLocaleParams,
+  type Language,
+} from "~/i18n";
 import Layout from "~/layouts/Layout.astro";
 
 const lang = (Astro.currentLocale || defaultLang) as Language;
-export const getStaticPaths = localeParams;
+export const getStaticPaths = unprefixedDefaultLocaleParams;
 ---
 
 <Layout title="Anmeldung zum Online-Vorausscheid">
