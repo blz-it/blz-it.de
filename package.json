@@ -15,7 +15,7 @@
     "@fontsource/poppins": "^5.3.1",
     "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
-    "@hookform/resolvers": "^7.0.13",
+    "@hookform/resolvers": "^7.0.22",
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
